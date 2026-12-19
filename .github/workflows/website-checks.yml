@@ -60,4 +60,4 @@ jobs:
             npx vitepress preview website --port 4174 &
             timeout 60 bash -c "until curl -sf http://localhost:4174/ > /dev/null; do sleep 1; done"
           fi
-          node scripts/check_moments.mjs http://localhost:4174 --site website --pages / --part layout
+          node scripts/check_moments.mjs http://localhost:4174 --site website --part layout --pages /,/features/gst-on-transactions,/features/e-invoice-e-waybill,/features/gst-returns,/features/purchase-reconciliation

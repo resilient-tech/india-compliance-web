@@ -7,7 +7,7 @@ description: Open an India Compliance Account, buy API credits and check your ba
 
 The India Compliance app is free. API credits pay for the requests that it sends to the government portals, for example to generate an e-Invoice or to file a return.
 
-The first 10,000 credits cost ₹0.50 each plus GST. [Credits after that cost less](#what-credits-cost). You can start with a [free trial](#free-trial).
+The first %price.first-step% credits cost %price.first-price% each plus GST. [Credits after that cost less](#what-credits-cost). You can start with a [free trial](#free-trial).
 
 ::: tip If your site is on Frappe Cloud
 [Frappe Cloud](https://frappecloud.com/dashboard/signup?referrer=99df7a8f) includes API access, so you do not need an account or credits. Go to [e-Invoice and e-Waybill setup](../ewaybill-and-einvoice/gst_settings#connect-to-the-portals).
@@ -42,7 +42,7 @@ If you have a second site, open **India Compliance Account** there. Click **Logi
 
 ### Free trial {#free-trial}
 
-The free trial gives you 500 credits for 3 months. It starts when you verify your email.
+The free trial gives you %price.trial-credits% credits for %price.trial-months% months. It starts when you verify your email.
 
 ### Connect to the government portals
 
@@ -63,7 +63,7 @@ In **India Compliance Account**, click **Purchase Credits**. Enter the number of
 
 ![Calculator for 20,000 credits: net amount ₹9,000, GST ₹1,620 and amount payable ₹10,620](./assets/india_compliance_account_price.webp)
 
-- The smallest order is 1,000 credits, for ₹590 with GST. You can buy only in multiples of 1,000.
+- The smallest order is %price.smallest-order% credits, for %price.smallest-order-total% with GST. You can buy only in multiples of %price.order-multiple%.
 - Credits are non-refundable. If you are not sure [how many you need](#how-many-credits-you-need), buy a small number first.
 
 ### Check the billing details
@@ -137,16 +137,9 @@ Then select the failed invoices in the Sales Invoice list and click **Actions > 
 
 ## What credits cost
 
-The price has 3 steps. Each price applies only to the credits in its step. This is the price of 20,000 credits:
+The price has 3 steps. Each price applies only to the credits in its step. This is the price of %price.example-order% credits:
 
-| Credits | Price of 1 credit | In an order of 20,000 |
-| --- | --- | --- |
-| First 10,000 | ₹0.50 | 10,000 credits, ₹5,000 |
-| Next 40,000 | ₹0.40 | 10,000 credits, ₹4,000 |
-| All after that | ₹0.30 | |
-| Net amount | | ₹9,000 |
-| GST at 18% | | ₹1,620 |
-| **Amount payable** | | **₹10,620** |
+%price.table%
 
 ### How many credits you need
 
@@ -203,7 +196,7 @@ On the days that you select, [Auto Reconciliation](../purchase-reconciliation/re
 
 ## How long credits last
 
-Credits are valid for 12 months. If you buy again before they expire, India Compliance also extends the credits that you have left.
+Credits are valid for %price.valid-months% months. If you buy again before they expire, India Compliance also extends the credits that you have left.
 
 ::: example
 Resilient Tech has 1,240 credits that expire on 14 Jan 2027. It buys 20,000 more in December 2026, so it keeps the 1,240.

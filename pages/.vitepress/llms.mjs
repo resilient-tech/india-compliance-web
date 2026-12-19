@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { fillPrices } from '../../shared/prices.mjs'
 import { SITE } from './blog/data.mjs'
 
 // Pictures and clips keep their source name on GitHub; the site's copies get a new name each time they change.
@@ -78,7 +79,8 @@ function llmsFull(siteConfig, pages) {
 }
 
 function pageInfo(siteConfig, page) {
-    const { data, content } = matter(fs.readFileSync(path.join(siteConfig.srcDir, page), 'utf8'))
+    const { data, content: source } = matter(fs.readFileSync(path.join(siteConfig.srcDir, page), 'utf8'))
+    const content = fillPrices(source, page)
     const title = /^# (.+)$/m.exec(content)?.[1].replace(/\s*\{[#.][^}]*\}$/, '') ?? page
     return { title, description: data.description, data, content }
 }

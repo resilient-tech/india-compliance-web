@@ -75,14 +75,14 @@ a:hover {
 }
 
 /* The Underline Rule: a link in running text is underlined, as teal alone is too close to ink. */
-:where(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts) a:not(.button, .link-arrow) {
+:where(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts, .price-cloud, .faq p, .cap-note p) a:not(.button, .link-arrow) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 }
 
-:where(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts) a:not(.button, .link-arrow):hover {
+:where(.lede, .section-head p, .cost-body p, .start-path p, .start-help, .job-rest, .legal-doc, .not-found p, .facts, .price-cloud, .faq p, .cap-note p) a:not(.button, .link-arrow):hover {
   text-decoration-thickness: 2px;
 }
 
@@ -260,8 +260,8 @@ code {
   gap: 8px;
 }
 
-/* On a phone the bar keeps one row; Blog and GitHub are in the footer. */
-.site-nav .wide {
+/* Links show from their own width, so the bar keeps one row; the footer has them all. */
+.site-nav :is(.from-640, .from-960) {
   display: none;
 }
 
@@ -285,7 +285,13 @@ code {
 }
 
 @media (min-width: 640px) {
-  .site-nav .wide {
+  .site-nav .from-640 {
+    display: list-item;
+  }
+}
+
+@media (min-width: 960px) {
+  .site-nav .from-960 {
     display: list-item;
   }
 }
@@ -669,6 +675,348 @@ h3 {
     line-height: 56px;
     letter-spacing: -0.03em;
   }
+}
+
+/* ---------- Capability pages ---------- */
+
+.layout-home .cap-hero {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  padding-top: 56px;
+}
+
+@media (min-width: 960px) {
+  .layout-home .cap-hero {
+    padding-top: 80px;
+  }
+}
+
+.cap-hero h1 {
+  max-width: 20ch;
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 640px) {
+  .cap-hero h1 {
+    font-size: 52px;
+    line-height: 58px;
+  }
+}
+
+.cap-what {
+  font: 500 14px/22px var(--ic-font-body);
+  color: var(--ic-text-3);
+}
+
+/* The product carries this page, so its moment follows the claim with no rule between. */
+.layout-home .cap-moment {
+  padding-top: 0;
+}
+
+.layout-home .cap-moment::before {
+  content: none;
+}
+
+.cap-pair {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 960px) {
+  .cap-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+}
+
+.cap-groups .job-list {
+  margin-top: 40px;
+}
+
+.cap-notes {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 960px) {
+  .cap-notes {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 48px;
+  }
+}
+
+.cap-note {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.cap-note h2 {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.cap-note p {
+  color: var(--ic-text-2);
+}
+
+.cap-note small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ic-text-3);
+}
+
+.cap-checked {
+  font: 500 13px/20px var(--ic-font-body);
+}
+
+/* ---------- Pricing ---------- */
+
+.layout-home .price-hero {
+  display: grid;
+  gap: 20px;
+  padding-top: 56px;
+}
+
+@media (min-width: 960px) {
+  .layout-home .price-hero {
+    padding-top: 80px;
+  }
+}
+
+.price-hero h1 {
+  max-width: 18ch;
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 640px) {
+  .price-hero h1 {
+    font-size: 52px;
+    line-height: 58px;
+  }
+}
+
+.price-cloud {
+  max-width: 38rem;
+  padding: 14px 18px;
+  border-radius: var(--ic-radius-lg);
+  font-weight: 500;
+  background: var(--ic-accent-soft);
+}
+
+.price-grid,
+.estimate-grid,
+.uses-grid {
+  display: grid;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+@media (min-width: 960px) {
+  .price-grid,
+  .estimate-grid,
+  .uses-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.price-table th {
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--ic-border);
+  font: 600 13px/20px var(--ic-font-body);
+  color: var(--ic-text-2);
+  text-align: left;
+}
+
+.price-table td {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--ic-divider);
+}
+
+.price-table :is(th, td):last-child {
+  padding-right: 0;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-table td:last-child {
+  font-weight: 600;
+}
+
+.price-facts {
+  display: grid;
+  gap: 14px;
+  color: var(--ic-text-2);
+}
+
+.price-facts strong {
+  color: var(--ic-text-1);
+  font-weight: 600;
+}
+
+.estimate-steps {
+  display: grid;
+  border-top: 1px solid var(--ic-divider);
+}
+
+.estimate-steps li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ic-divider);
+  color: var(--ic-text-2);
+}
+
+.estimate-steps strong {
+  flex: none;
+  color: var(--ic-text-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.estimate-steps .estimate-total {
+  border-bottom: 0;
+  color: var(--ic-text-1);
+  font-weight: 600;
+}
+
+.estimate-steps .estimate-total strong {
+  font: 600 20px/28px var(--ic-font-heading);
+}
+
+.estimate-form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--ic-divider);
+  border-radius: var(--ic-radius-lg);
+}
+
+.estimate-form[hidden] {
+  display: none;
+}
+
+.estimate-form label {
+  display: grid;
+  gap: 6px;
+  font: 500 14px/20px var(--ic-font-body);
+}
+
+.estimate-form label.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 24px;
+}
+
+.estimate-form input[type='number'] {
+  width: 100%;
+  max-width: 14rem;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ic-border);
+  border-radius: var(--ic-radius-md);
+  font: 400 16px/24px var(--ic-font-body);
+  color: var(--ic-text-1);
+  background: var(--ic-bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.estimate-form input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--ic-accent);
+}
+
+.estimate-result {
+  padding-top: 16px;
+  border-top: 1px solid var(--ic-divider);
+  color: var(--ic-text-2);
+}
+
+.estimate-result strong {
+  color: var(--ic-text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.uses-fewer {
+  display: grid;
+  gap: 12px;
+  color: var(--ic-text-2);
+}
+
+.uses-fewer ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 20px;
+}
+
+.faq {
+  display: grid;
+  max-width: 44rem;
+  margin-top: 32px;
+  border-top: 1px solid var(--ic-divider);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--ic-divider);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  font: 600 17px/26px var(--ic-font-heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Lucide's chevron-down, as a mask so it takes the text colour, turned when the answer is open. */
+.faq summary::after {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: var(--ic-text-3);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: rotate var(--ic-dur-menu) var(--ic-ease-out);
+}
+
+.faq details[open] summary::after {
+  rotate: 180deg;
+}
+
+.faq details p {
+  max-width: 38rem;
+  padding-bottom: 20px;
+  color: var(--ic-text-2);
 }
 
 /* ---------- Legal pages ---------- */

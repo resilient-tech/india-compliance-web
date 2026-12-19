@@ -8,6 +8,7 @@ import { atomFeed, blogLastmod, blogPage, writeFeed } from './blog/meta.mjs'
 import { gitDates } from './git-dates.mjs'
 import { docsPage } from './head.mjs'
 import { hasCopy, serveLlms, writeLlms } from './llms.mjs'
+import { fillPrices } from '../../shared/prices.mjs'
 import { keepTerms } from './terms.mjs'
 import { WHATS_NEW_FEED, whatsNewFeed, writeWhatsNewFeed } from './whats-new-feed.mjs'
 
@@ -98,6 +99,10 @@ export default defineConfig({
         // VitePress 2 renamed lazyLoading to lazyLoad.
         image: { lazyLoad: true },
         config: (md) => {
+            // A page quotes prices as %price.<name>%, filled from shared/prices.mjs, which the website's pricing page reads too.
+            md.core.ruler.before('normalize', 'prices', (state) => {
+                state.src = fillPrices(state.src, state.env?.relativePath)
+            })
             blocks(md)
             blogMarkdown(md)
             keepTerms(md)
