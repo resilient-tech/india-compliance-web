@@ -1,7 +1,68 @@
 {
   "pages": [
-    { "path": "/", "total": 150, "js": 25, "fonts": 100, "videoRequests": 0, "cls": 0.05 },
-    { "path": "/legal/terms", "total": 150, "js": 25, "fonts": 100, "videoRequests": 0, "cls": 0.05 },
-    { "path": "/legal/privacy", "total": 150, "js": 25, "fonts": 100, "videoRequests": 0, "cls": 0.05 }
+    {
+      "path": "/",
+      "total": 150,
+      "js": 25,
+      "fonts": 100,
+      "videoRequests": 0,
+      "cls": 0.05
+    },
+    {
+      "path": "/features/gst-on-transactions",
+      "total": 150,
+      "js": 25,
+      "fonts": 100,
+      "videoRequests": 0,
+      "cls": 0.05
+    },
+    {
+      "path": "/features/e-invoice-e-waybill",
+      "total": 150,
+      "js": 25,
+      "fonts": 100,
+      "videoRequests": 0,
+      "cls": 0.05
+    },
+    {
+      "path": "/features/gst-returns",
+      "total": 150,
+      "js": 25,
+      "fonts": 100,
+      "videoRequests": 0,
+      "cls": 0.05
+    },
+    {
+      "path": "/features/purchase-reconciliation",
+      "total": 150,
+      "js": 25,
+      "fonts": 100,
+      "videoRequests": 0,
+      "cls": 0.05
+    },
+    {
+      "path": "/pricing",
+      "total": 150,
+      "js": 25,
+      "fonts": 100,
+      "videoRequests": 0,
+      "cls": 0.05
+    },
+    {
+      "path": "/legal/terms",
+      "total": 150,
+      "js": 25,
+      "fonts": 100,
+      "videoRequests": 0,
+      "cls": 0.05
+    },
+    {
+      "path": "/legal/privacy",
+      "total": 150,
+      "js": 25,
+      "fonts": 100,
+      "videoRequests": 0,
+      "cls": 0.05
+    }
   ]
 }

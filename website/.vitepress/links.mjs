@@ -15,27 +15,34 @@ export const LINKS = {
   email: 'hello@indiacompliance.app',
 }
 
-// wide: only from 640px; on a phone the bar keeps one row, and the footer carries the rest.
+// The capability pages, in the order of a GST month.
+export const FEATURES = [
+  { text: 'GST on sales and purchases', href: '/features/gst-on-transactions' },
+  { text: 'e‑Invoice and e‑Waybill', href: '/features/e-invoice-e-waybill' },
+  { text: 'GST returns', href: '/features/gst-returns' },
+  { text: 'Reconciliation and IMS', href: '/features/purchase-reconciliation' },
+]
+
+// from: the width in px from which a link shows, so the bar keeps one row; the footer carries every link.
 export const NAV = [
+  { text: 'Features', href: '/#features', from: 960 },
+  { text: 'Pricing', href: '/pricing' },
   { text: 'Docs', href: `${DOCS}/docs/getting-started/introduction` },
-  { text: 'Blog', href: LINKS.blog, wide: true },
-  { text: 'GitHub', href: GITHUB, wide: true },
+  { text: 'Blog', href: LINKS.blog, from: 960 },
+  { text: 'GitHub', href: GITHUB, from: 960 },
 ]
 
 export const FOOTER = [
   {
     title: 'Product',
+    links: [...FEATURES, { text: 'Pricing', href: '/pricing' }],
+  },
+  {
+    title: 'Learn',
     links: [
       { text: 'Docs', href: `${DOCS}/docs/getting-started/introduction` },
       { text: "What's new", href: LINKS.whatsNew },
       { text: 'Blog', href: LINKS.blog },
-    ],
-  },
-  {
-    title: 'Start',
-    links: [
-      { text: 'Frappe Cloud', href: LINKS.frappeCloud },
-      { text: 'Install on your server', href: LINKS.installOwnServer },
       { text: 'GitHub', href: GITHUB },
     ],
   },

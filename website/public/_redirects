@@ -12,6 +12,6 @@
 /index1 / 301
 /index1.html / 301
 
-# The credit questions move to the pricing page; until it is live they are answered on the docs credits page.
-/faq https://docs.indiacompliance.app/docs/getting-started/india_compliance_account#credits 302
-/faq.html https://docs.indiacompliance.app/docs/getting-started/india_compliance_account#credits 302
+# The old questions page: its answers are the pricing page's questions now.
+/faq /pricing#questions 301
+/faq.html /pricing#questions 301

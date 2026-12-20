@@ -8,33 +8,34 @@ description: India Compliance puts the right GST on every invoice and bill in ER
 import EInvoiceOnSubmit from '../shared/moments/EInvoiceOnSubmit.vue'
 import Gstr1Still from '../shared/moments/Gstr1Still.vue'
 import CopyCode from './.vitepress/theme/CopyCode.vue'
-import { DOCS, GITHUB, LINKS } from './.vitepress/links.mjs'
+import { PRICES, perCredit } from '../shared/prices.mjs'
+import { DOCS, FEATURES, GITHUB, LINKS } from './.vitepress/links.mjs'
 
 // What the reader gets from each area of the month's GST work, with the docs page that shows it.
 const jobs = [
   {
     title: 'Sales and purchases with the right GST',
     text: 'Every invoice and bill gets its tax from the party and the place of supply, for exports, SEZ and reverse charge too.',
-    href: `${DOCS}/docs/configuration/how_gst_is_applied`,
-    link: 'How GST is applied',
+    href: FEATURES[0].href,
+    link: 'GST on sales and purchases',
   },
   {
     title: 'e‑Invoices and e‑Waybills on submit',
     text: 'Submit the invoice, and the IRN, the QR code and the e‑Waybill land on it. Cancel or update them from the same screen.',
-    href: `${DOCS}/docs/ewaybill-and-einvoice/generating_e_invoice`,
-    link: 'Generate an e‑Invoice',
+    href: FEATURES[1].href,
+    link: 'e‑Invoice and e‑Waybill',
   },
   {
     title: 'GST returns from the same books',
     text: 'GSTR‑1 and GSTR‑3B come from the invoices and bills you posted, and the same reports fill GSTR‑9. File GSTR‑1 without leaving ERPNext.',
-    href: `${DOCS}/docs/gst-reports/gstr1`,
-    link: 'File GSTR‑1 from ERPNext',
+    href: FEATURES[2].href,
+    link: 'GST returns',
   },
   {
     title: 'Purchase reconciliation and IMS',
     text: 'Match your bills with GSTR‑2B, see what a supplier left out, and act on IMS before you file GSTR‑3B.',
-    href: `${DOCS}/docs/purchase-reconciliation/reconciling_purchase`,
-    link: 'Match bills with GSTR‑2B',
+    href: FEATURES[3].href,
+    link: 'Reconciliation and IMS',
   },
 ]
 
@@ -99,8 +100,8 @@ startCopy()
 <section class="cost wrap" aria-labelledby="cost-title">
 <h2 id="cost-title">Free app. Credits only for the government portals.</h2>
 <div class="cost-body">
-<p>India Compliance is free to use and change. A request to a government portal, such as an e‑Invoice or a GSTR‑2B download, uses one credit, and signing in is free. On Frappe Cloud, API access is included, so you need no credits.</p>
-<p><a class="link-arrow" :href="LINKS.credits">See what credits cost</a></p>
+<p>India Compliance is free to use and change. A request to a government portal, such as an e‑Invoice or a GSTR‑2B download, uses one credit, and signing in is free. Credits cost {{ perCredit(PRICES.steps[0].price) }} each plus GST, and less as you buy more. On Frappe Cloud, API access is included, so you need no credits.</p>
+<p><a class="link-arrow" href="/pricing">See pricing</a></p>
 </div>
 </section>
 

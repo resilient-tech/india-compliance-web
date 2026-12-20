@@ -7,10 +7,11 @@ import urllib.request
 from urllib.parse import urlparse
 
 APEX = "https://indiacompliance.app"
-PAGES = ("/legal/terms", "/legal/privacy")
+PAGES = ("/pricing", "/features/gst-on-transactions", "/features/e-invoice-e-waybill", "/features/gst-returns", "/features/purchase-reconciliation", "/legal/terms", "/legal/privacy")
 # Words a crawler that runs no JavaScript must find on each page: the header, the footer, and the page's own text.
 IN_HTML = {
     "/": (b'class="site-header"', b'href="https://indiacompliance.app/legal/privacy"', b"GST in ERPNext"),
+    "/pricing": (b'class="site-header"', b'href="https://indiacompliance.app/legal/privacy"', b"What a credit costs", b'id="questions"'),
     "/legal/terms": (b'class="site-header"', b'href="https://indiacompliance.app/legal/privacy"', b"Agreement to Terms"),
     "/legal/privacy": (b'class="site-header"', b'href="https://indiacompliance.app/legal/privacy"', b"What information do we collect?"),
 }
@@ -21,8 +22,8 @@ MOVED = {
     "/termsandconditions": ("/legal/terms", 301),
     "/privacy": ("/legal/privacy", 301),
     "/privacy.html": ("/legal/privacy", 301),
-    "/faq": ("https://docs.indiacompliance.app/docs/getting-started/india_compliance_account#credits", 302),
-    "/faq.html": ("https://docs.indiacompliance.app/docs/getting-started/india_compliance_account#credits", 302),
+    "/faq": ("/pricing#questions", 301),
+    "/faq.html": ("/pricing#questions", 301),
 }
 MISSING = ("/no-such-page-check", "/assets/no-such-file.png")
 BUILD_FILES = ("/package.json", "/hashmap.json", "/yarn.lock", "/.vitepress/config.mjs")
