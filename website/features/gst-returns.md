@@ -9,6 +9,10 @@ description: India Compliance builds GSTR-1 and GSTR-3B from the invoices and bi
 import Gstr1Still from '../../shared/moments/Gstr1Still.vue'
 import Gstr3bStill from '../../shared/moments/Gstr3bStill.vue'
 import CapabilityPage from '../.vitepress/theme/CapabilityPage.vue'
+import { PRICES, USES, rupees } from '../../shared/prices.mjs'
+
+// A month of returns for one GSTIN at the first price step.
+const returnsMonth = rupees(USES.returnsPerGstin * PRICES.steps[0].price)
 
 const D = 'https://docs.indiacompliance.app/docs'
 // The returns shown are last month's, as of the build; each deploy moves them on.
@@ -67,7 +71,7 @@ const law = [
   title="Returns from the same books as your invoices"
   lede="GSTR‑1 and GSTR‑3B come from the invoices and bills you posted in ERPNext, so nobody rekeys figures or fixes differences in a spreadsheet before the due date."
   :groups="groups"
-  credits="Comparing GSTR‑1 with the GST Portal and uploading it use credits: with reconciliation, about 25 a month for each GSTIN. On Frappe Cloud, API access is included."
+:credits="`Comparing GSTR‑1 with the GST Portal and uploading it use credits: with reconciliation, about ${USES.returnsPerGstin} a month for each GSTIN, or about ${returnsMonth} plus GST. On Frappe Cloud, API access is included.`"
   :law="law"
   checked="20 Dec 2026"
   :gaps="['GSTR‑6, the return of an input service distributor, is not filed from ERPNext yet.', 'GSTR‑3B is prepared in ERPNext and filed on the GST Portal.']"

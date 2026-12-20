@@ -26,7 +26,7 @@ export const FEATURES = [
 // from: the width in px from which a link shows, so the bar keeps one row; the footer carries every link.
 export const NAV = [
   { text: 'Features', href: '/#features', from: 960 },
-  { text: 'Pricing', href: '/pricing', from: 640 },
+  { text: 'Pricing', href: '/pricing' },
   { text: 'Docs', href: `${DOCS}/docs/getting-started/introduction` },
   { text: 'Blog', href: LINKS.blog, from: 960 },
   { text: 'GitHub', href: GITHUB, from: 960 },

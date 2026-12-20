@@ -8,6 +8,7 @@ description: India Compliance matches your ERPNext purchase bills with GSTR-2B, 
 <script setup>
 import Gstr2bStill from '../../shared/moments/Gstr2bStill.vue'
 import CapabilityPage from '../.vitepress/theme/CapabilityPage.vue'
+import { PRICES, perCredit } from '../../shared/prices.mjs'
 
 const D = 'https://docs.indiacompliance.app/docs'
 // Last month's GSTR-2B, as of the build; each deploy moves it on.
@@ -59,7 +60,7 @@ const law = [
   title="Claim the ITC your suppliers reported, and chase the rest"
   lede="India Compliance matches your purchase bills with GSTR‑2B, shows what each supplier left out, and lets you act on IMS before you file GSTR‑3B."
   :groups="groups"
-  credits="Downloading GSTR‑2B uses 1 credit a month, or more if it is large, and downloading from IMS uses 6. On Frappe Cloud, API access is included."
+:credits="`Downloading GSTR‑2B uses 1 credit a month, or more if it is large, and downloading from IMS uses 6, at ${perCredit(PRICES.steps[0].price)} a credit plus GST. On Frappe Cloud, API access is included.`"
   :law="law"
   checked="20 Dec 2026"
   :docs="{ text: 'Read the reconciliation docs', href: `${D}/purchase-reconciliation/reconciling_purchase` }"

@@ -8,6 +8,7 @@ description: India Compliance gets the IRN, the QR code and the e-Waybill for an
 <script setup>
 import EInvoiceOnSubmit from '../../shared/moments/EInvoiceOnSubmit.vue'
 import CapabilityPage from '../.vitepress/theme/CapabilityPage.vue'
+import { PRICES, perCredit } from '../../shared/prices.mjs'
 
 const D = 'https://docs.indiacompliance.app/docs'
 const groups = [
@@ -54,9 +55,9 @@ startMoments()
 <CapabilityPage
   area="e‑Invoice and e‑Waybill"
   title="Submit the invoice. The IRN and e‑Waybill come back to it."
-  lede="India Compliance sends the invoice to the e‑Invoice portal when you submit it, and brings back the IRN, the QR code and, for goods by road, the e‑Waybill. Nobody copies an invoice into a portal."
+  lede="India Compliance sends the invoice to the e‑Invoice portal when you submit it, and brings back the IRN and, for goods by road, the e‑Waybill. The QR code prints on the invoice. Nobody copies an invoice into a portal."
   :groups="groups"
-  credits="An e‑Invoice uses 1 credit, and 2 with its e‑Waybill. On Frappe Cloud, API access is included."
+:credits="`An e‑Invoice uses 1 credit, and 2 with its e‑Waybill; a credit costs ${perCredit(PRICES.steps[0].price)} plus GST, and less as you buy more. On Frappe Cloud, API access is included.`"
   :law="law"
   checked="20 Dec 2026"
   :docs="{ text: 'Read the e‑Invoice docs', href: `${D}/ewaybill-and-einvoice/generating_e_invoice` }"
