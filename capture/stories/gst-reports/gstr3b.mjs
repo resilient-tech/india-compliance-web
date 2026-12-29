@@ -64,7 +64,8 @@ export default {
         cgst_amount: 108, sgst_amount: 118, invoice_sub_category: 140,
       };
       frappe.query_report.columns.forEach((c) => {
-        c.hidden = c.fieldname === "cess_amount";
+        // "total_cess_amount" from india-compliance#5772 on
+        c.hidden = c.fieldname.endsWith("cess_amount");
         c.width = widths[c.fieldname] ?? c.width;
       });
       frappe.query_report.render_datatable();
