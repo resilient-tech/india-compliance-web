@@ -10,6 +10,17 @@ export default [
     {
         // TODO: read the release notes below. Keep only changes a user sees, and leave out fixes and internal work.
         // Write one entry per change, with a link to its docs page; delete this entry if the release has none.
+        // https://github.com/resilient-tech/india-compliance/releases/tag/v15.36.0
+        // https://github.com/resilient-tech/india-compliance/releases/tag/v16.14.0
+        date: '2026-12-31',
+        kind: 'app',
+        title: 'TODO',
+        summary: 'TODO',
+        release: '15.36.0 and 16.14.0',
+    },
+    {
+        // TODO: read the release notes below. Keep only changes a user sees, and leave out fixes and internal work.
+        // Write one entry per change, with a link to its docs page; delete this entry if the release has none.
         // https://github.com/resilient-tech/india-compliance/releases/tag/v14.37.0
         // https://github.com/resilient-tech/india-compliance/releases/tag/v15.35.0
         // https://github.com/resilient-tech/india-compliance/releases/tag/v16.13.0
