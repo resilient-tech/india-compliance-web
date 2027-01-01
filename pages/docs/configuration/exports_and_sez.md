@@ -5,7 +5,7 @@ description: Bill an export or a sale to an SEZ unit in ERPNext, under an LUT or
 
 # Export or sell to an SEZ unit
 
-An export and a sale to a unit in a Special Economic Zone (SEZ) are zero-rated. You sell under an <Term>LUT</Term> with no IGST, or you pay IGST and claim a refund of it. India Compliance adds IGST only if you pay it, and puts each sale in its section of <Term k="gstr-1">GSTR-1</Term> and <Term k="gstr-3b">GSTR-3B</Term>.
+An export is zero-rated. A sale to a unit in a Special Economic Zone (SEZ) is zero-rated too, if it is for the authorised operations of the unit. You sell under an <Term>LUT</Term> with no IGST, or you pay IGST and claim a refund of it. India Compliance adds IGST only if you pay it, and puts each sale in its section of <Term k="gstr-1">GSTR-1</Term> and <Term k="gstr-3b">GSTR-3B</Term>.
 <small>Source: [Zero rating of supplies, GST Council](https://www.gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Zero%20ratings%20of%20suplies.pdf)</small>
 
 ![Invoice to Harbourline Logistics Ltd in London, in GBP at ₹120 to the pound, submitted under LUT with no GST: £500, or ₹60,000](./assets/exports_and_sez.webm "The example on this page: in February 2026, Resilient Tech, in Gujarat, bills Harbourline Logistics Ltd, in London, £500 for annual support.")
@@ -86,7 +86,7 @@ A sale to an SEZ unit is an inter-State sale, even if the unit is in your state.
 
    ![Address of Tarangini Analytics Pvt Ltd in GIFT City, Gandhinagar, with its GSTIN and the GST Category SEZ](./assets/exports_and_sez_stills_sez_address.webp)
 
-2. [Make the invoice](#export-under-lut) as for an export. To pay IGST, tick **Is Export With Payment of GST**.
+2. [Make the invoice](#export-under-lut) as for an export. To pay IGST, tick **Is Export With Payment of GST**. If the sale is not for the authorised operations of the unit, see [Sell to an SEZ unit not for its authorised operations](#sell-to-an-sez-unit-not-for-its-authorised-operations).
 
 ::: example
 Resilient Tech bills Tarangini Analytics Pvt Ltd, an SEZ unit in GIFT City, Gandhinagar, ₹1,00,000 for ERPNext implementation. Under the LUT, the invoice has no GST. With **Is Export With Payment of GST** ticked, it has IGST of ₹18,000. The unit is in Gujarat, but the invoice has no CGST and SGST.
@@ -94,13 +94,31 @@ Resilient Tech bills Tarangini Analytics Pvt Ltd, an SEZ unit in GIFT City, Gand
 ![Sales Taxes and Charges with the template Output GST Out-state and IGST of ₹18,000 on the invoice to the SEZ unit](./assets/exports_and_sez_stills_sez_igst.webp)
 :::
 
+## Sell to an SEZ unit not for its authorised operations
+
+If the sale is not for the authorised operations of the unit, it is taxable. You cannot make it under an LUT, and you cannot claim a refund of its IGST.
+<small>Source: [Exports FAQs, section 16 of the IGST Act, GST Council](https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-booklets-export.pdf)</small>
+
+[Make the invoice](#sez) as for any SEZ unit. On the **Details** tab, tick **SEZ Supply Not for Authorised Operations**. India Compliance then ticks **Is Export With Payment of GST** and adds IGST.
+
+If you start from a Quotation, a Sales Order or a Delivery Note, tick it there. The invoice then gets the tick too.
+
+::: example
+Resilient Tech bills Tarangini Analytics Pvt Ltd ₹50,000 for ERPNext training that is not for its authorised operations. The invoice has IGST of ₹9,000 at 18%. The total is ₹59,000.
+:::
+
 ## e-Invoice of an export or an SEZ sale {#e-invoice}
 
 If [e-Invoicing applies to you](../ewaybill-and-einvoice/generating_e_invoice), an export and a sale to an SEZ unit need an e-Invoice too. India Compliance generates it when you submit the invoice, as for any sale.
 
-The **Category** of the e-Invoice shows the kind of sale, for example **EXPWOP** for an export under LUT. [In your returns](#returns) lists all 4.
+The **Category** of the e-Invoice shows the kind of sale, for example **EXPWOP** for an export under LUT. [In your returns](#returns) lists them all.
 
 ![e-Invoice of the export to Harbourline Logistics Ltd with the Category EXPWOP](./assets/exports_and_sez_stills_e_invoice.webp)
+
+If a sale to an SEZ unit has IGST and a posting date on or after 1 Jan 2027, India Compliance sends a new **Category** in place of **SEZWP**. [In your returns](#returns) shows which one.
+
+If the e-Invoice portal does not accept the new category yet, enter a later date in **e-Invoice SEZWPA / SEZWPNA Applicable From**, in [GST Settings](../ewaybill-and-einvoice/gst_settings#turn-on-e-invoicing).
+<small>Source: [Release notes, e-Invoice API sandbox](https://einv-apisandbox.nic.in/release-notes.html)</small>
 
 ## In your returns {#returns}
 
@@ -109,7 +127,8 @@ The **Category** of the e-Invoice shows the kind of sale, for example **EXPWOP**
 | Export under LUT | Not ticked | **Export Without Payment of Tax** | EXPWOP | 3.1(b) |
 | Export with IGST | Ticked | **Export With Payment of Tax** | EXPWP | 3.1(b), with the IGST |
 | Sale to an SEZ unit under LUT | Not ticked | **SEZ Without Payment of Tax** | SEZWOP | 3.1(b) |
-| Sale to an SEZ unit with IGST | Ticked | **SEZ With Payment of Tax** | SEZWP | 3.1(b), with the IGST |
+| Sale to an SEZ unit with IGST, for its authorised operations | Ticked | **SEZ With Payment of Tax** | SEZWP. From 1 Jan 2027, SEZWPA | 3.1(b), with the IGST |
+| Sale to an SEZ unit not for its authorised operations | Ticked for you | **SEZ With Payment of Tax** | SEZWP. From 1 Jan 2027, SEZWPNA | 3.1(b), with the IGST |
 
 In GSTR-1, an export is in **Exports**. An SEZ unit has a GSTIN, so its sale is in **B2B, SEZ, DE**.
 
