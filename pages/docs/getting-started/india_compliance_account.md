@@ -123,7 +123,7 @@ To see the requests of today, open the report tomorrow.
 - If your site is not on Frappe Cloud, [buy credits](#buy-credits).
 - If your site is on Frappe Cloud, open **India Compliance Account** and click **Logout** under **Actions**. Your site then uses the API access that Frappe Cloud includes.
 
-Then select the failed invoices in the Sales Invoice list and click **Actions > Enqueue Bulk e-Invoice Generation**.
+Then select the failed invoices in the **Sales Invoice** or **Purchase Invoice** list. Click **Actions > Enqueue Bulk e-Invoice Generation**.
 
 ### The search does not show India Compliance Account
 

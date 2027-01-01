@@ -33,6 +33,12 @@ If the invoice has no IRN after you submit it, generate the e-Invoice from the m
 
 If the menu has no **Generate**, click **e-Invoice > Applicability Status**. It shows why this invoice does not get an e-Invoice.
 
+### Generate e-Invoices in bulk
+
+In the **Sales Invoice** list, select the submitted invoices that have no e-Invoice. Then click **Actions > Enqueue Bulk e-Invoice Generation**. India Compliance generates the e-Invoices in the background.
+
+For [reverse charge self-invoices](#e-invoice-for-reverse-charge-self-invoices), do the same in the **Purchase Invoice** list.
+
 ### If the e-Waybill came first {#e-waybill-first}
 
 You can still generate the e-Invoice. India Compliance then gets only the IRN, because the invoice already has an e-Waybill.
@@ -113,7 +119,7 @@ India Compliance generates the e-Invoice from a Purchase Invoice if all of these
 
 ### Generate and cancel it
 
-Submit the Purchase Invoice. India Compliance gets the IRN, as it does for a Sales Invoice. The **e-Invoice** menu, the settings and the 24 hours to cancel are the same too.
+Submit the Purchase Invoice. India Compliance gets the IRN, as it does for a Sales Invoice. The **e-Invoice** menu, the [bulk action](#generate-e-invoices-in-bulk), the settings and the 24 hours to cancel are the same too.
 
 ![Purchase Invoice from Cirrusfield Cloud Inc under reverse charge, submitted, then its IRN](./assets/e_invoice_reverse_charge.webm "Resilient Tech buys cloud storage from Cirrusfield Cloud Inc in San Francisco for $500, or ₹45,000 at ₹90 to the dollar. It pays IGST ₹8,100 under reverse charge.")
 
